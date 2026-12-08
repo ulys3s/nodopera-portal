@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_ticket_portal" model="ir.rule">
+        <field name="name">Ticket: el cliente solo ve los de su empresa</field>
+        <field name="model_id" ref="model_nodopera_ticket"/>
+        <field name="domain_force">[('partner_id', 'child_of', [user.commercial_partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_equipment_portal" model="ir.rule">
+        <field name="name">Equipo: el cliente solo ve los de su empresa</field>
+        <field name="model_id" ref="model_nodopera_equipment"/>
+        <field name="domain_force">[('partner_id', 'child_of', [user.commercial_partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_service_portal" model="ir.rule">
+        <field name="name">Servicio: el cliente solo ve los de su empresa</field>
+        <field name="model_id" ref="model_nodopera_service"/>
+        <field name="domain_force">[('partner_id', 'child_of', [user.commercial_partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    <record id="rule_service_stage_portal" model="ir.rule">
+        <field name="name">Etapa: el cliente solo ve las de su empresa</field>
+        <field name="model_id" ref="model_nodopera_service_stage"/>
+        <field name="domain_force">[('partner_id', 'child_of', [user.commercial_partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+</odoo>
